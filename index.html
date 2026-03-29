@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>One Month 🌸 — For Vanshika</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Satisfy&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #fdf6ec;
+    --gold: #c9974a;
+    --gold-light: #e8c07a;
+    --emerald: #2d7a5f;
+    --text: #3a2a1a;
+    --muted: #7a5c3a;
+  }
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(232,192,122,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(245,221,208,0.4) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  .petal {
+    position: fixed; border-radius: 50% 0 50% 0;
+    opacity: 0; animation: fall linear infinite;
+    pointer-events: none; z-index: 1;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.4; } 90% { opacity: 0.2; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 2;
+    text-align: center; padding: 56px 20px 16px;
+    animation: fadeDown 1.2s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif; font-size: 10px;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Satisfy', cursive;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    color: var(--text); line-height: 1.2;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    margin-top: 8px; font-size: 1.05rem;
+    font-style: italic; color: var(--muted);
+  }
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 16px auto; width: 260px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .divider-gem { color: var(--gold); font-size: 13px; }
+
+  /* PAGE */
+  .page { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* JHUMKA COMPARISON SECTION */
+  .jhumka-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .jhumka-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .box-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px; opacity: 0.8;
+  }
+
+  #jhumkaCanvas {
+    cursor: grab; border-radius: 14px;
+    filter: drop-shadow(0 10px 40px rgba(150,110,40,0.22));
+    transition: filter 0.3s; max-width: 100%;
+    background: radial-gradient(ellipse at 40% 30%, #fff9f0 0%, #f5ede0 100%);
+  }
+  #jhumkaCanvas:active { cursor: grabbing; }
+  #jhumkaCanvas:hover { filter: drop-shadow(0 14px 50px rgba(150,110,40,0.34)); }
+
+  /* VS divider */
+  .vs-divider {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 0 28px; gap: 8px;
+    color: var(--muted); opacity: 0.5;
+  }
+  .vs-line { width: 1px; height: 60px; background: var(--gold-light); }
+  .vs-text {
+    font-family: 'Satisfy', cursive;
+    font-size: 1.1rem; color: var(--gold);
+  }
+
+  /* REFERENCE PHOTO BOX */
+  .ref-box {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .photo-drop {
+    width: 280px; height: 340px;
+    border: 2px dashed rgba(201,151,74,0.4);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fffdf5 0%, #fdf3e3 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .photo-drop:hover { border-color: rgba(201,151,74,0.7); background: #fffbf0; }
+  .photo-drop.has-image .drop-hint { display: none; }
+  .drop-hint {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    pointer-events: none;
+  }
+  .drop-icon {
+    font-size: 2.2rem; opacity: 0.35;
+  }
+  .drop-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    text-align: center; line-height: 1.6;
+    opacity: 0.7;
+  }
+  .drop-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; font-style: italic;
+    color: var(--gold); opacity: 0.7; margin-top: 4px;
+  }
+  #refPreview {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; border-radius: 12px;
+    display: none;
+  }
+  #refInput { display: none; }
+
+  .blender-caption {
+    margin-top: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.0rem;
+    color: var(--muted); text-align: center;
+    max-width: 280px; line-height: 1.5;
+  }
+  .blender-caption span {
+    color: var(--gold); font-weight: 600;
+  }
+
+  .jhumka-caption {
+    margin-top: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.0rem;
+    color: var(--muted); text-align: center;
+  }
+  .jhumka-hint {
+    margin-top: 4px; font-size: 0.68rem;
+    color: var(--muted); font-style: italic; opacity: 0.5;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 1px;
+  }
+
+  /* LETTER */
+  .letter-wrap { max-width: 620px; margin: 0 auto; animation: fadeUp 1.4s 0.3s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 36px auto; width: 320px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .section-divider span { color: var(--gold); font-size: 13px; }
+
+  .letter {
+    background: #fffdf7;
+    border: 1px solid rgba(201,151,74,0.2);
+    border-radius: 3px; padding: 50px 46px;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(180,130,60,0.09), inset 0 0 80px rgba(245,221,208,0.15);
+  }
+  .letter::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 31px,
+      rgba(201,151,74,0.065) 31px, rgba(201,151,74,0.065) 32px
+    );
+    background-position: 0 50px; border-radius: 3px; pointer-events: none;
+  }
+  .corner { position: absolute; width: 26px; height: 26px; border-color: var(--gold-light); border-style: solid; opacity: 0.45; }
+  .corner.tl { top: 13px; left: 13px; border-width: 1px 0 0 1px; }
+  .corner.tr { top: 13px; right: 13px; border-width: 1px 1px 0 0; }
+  .corner.bl { bottom: 13px; left: 13px; border-width: 0 0 1px 1px; }
+  .corner.br { bottom: 13px; right: 13px; border-width: 0 1px 1px 0; }
+
+  .letter-date { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; text-align: right; }
+  .letter-salutation { font-family: 'Satisfy', cursive; font-size: 1.95rem; color: var(--gold); margin-bottom: 20px; }
+  .letter-body { font-size: 1.06rem; line-height: 2; color: var(--text); font-weight: 300; }
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body em { color: var(--gold); font-style: italic; }
+  .letter-body .hindi { font-family: 'Satisfy', cursive; font-size: 1.02rem; color: var(--emerald); }
+  .letter-body .hl { background: linear-gradient(120deg,rgba(232,192,122,0.26) 0%,rgba(232,192,122,0.26) 100%); padding: 1px 4px; border-radius: 3px; }
+  .letter-closing { margin-top: 30px; text-align: right; }
+  .letter-closing .sign-off { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .letter-closing .signature { font-family: 'Satisfy', cursive; font-size: 1.75rem; color: var(--text); }
+
+  .footer { position: relative; z-index: 2; text-align: center; padding: 18px; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.65; }
+
+  @media (max-width: 700px) {
+    .jhumka-section { flex-direction: column; }
+    .vs-divider { flex-direction: row; padding: 16px 0; }
+    .vs-line { width: 60px; height: 1px; }
+    .letter { padding: 36px 22px; }
+    .photo-drop { width: 240px; height: 290px; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  const pc = ['#e8c07a','#f5ddd0','#c9974a','#d4b896'];
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div'); p.className='petal';
+    p.style.cssText=`left:${Math.random()*100}vw;background:${pc[i%4]};width:${6+Math.random()*5}px;height:${7+Math.random()*6}px;animation-duration:${9+Math.random()*11}s;animation-delay:${Math.random()*10}s`;
+    document.body.appendChild(p);
+  }
+</script>
+
+<div class="hero">
+  <div class="hero-tag">✦ 1st March — 1st April 2026 ✦</div>
+  <h1>One Month with <span>You</span></h1>
+  <p class="hero-sub">a letter, a memory &amp; a little something I promised ✨</p>
+  <div class="divider"><span class="divider-gem">◆</span></div>
+</div>
+
+<div class="page">
+
+  <!-- JHUMKA + REFERENCE SIDE BY SIDE -->
+  <div class="jhumka-section">
+
+    <!-- 3D JHUMKA -->
+    <div class="jhumka-box">
+      <div class="box-label">my attempt 🥲</div>
+      <canvas id="jhumkaCanvas" width="300" height="360"></canvas>
+      <p class="jhumka-caption">I tried to recreate this in <span style="color:var(--gold);font-style:normal;">Blender</span></p>
+      <p class="jhumka-hint">drag to spin</p>
+    </div>
+
+    <!-- VS -->
+    <div class="vs-divider">
+      <div class="vs-line"></div>
+      <div class="vs-text">vs</div>
+      <div class="vs-line"></div>
+    </div>
+
+    <!-- REFERENCE PHOTO -->
+    <div class="ref-box">
+      <div class="box-label">the real thing ✨</div>
+      <div class="photo-drop" id="photoDrop" onclick="document.getElementById('refInput').click()">
+        <img id="refPreview" alt="reference jhumka"/>
+        <div class="drop-hint">
+          <div class="drop-icon">📸</div>
+          <div class="drop-text">click to add<br/>reference photo</div>
+          <div class="drop-sub">the inspiration 💛</div>
+        </div>
+      </div>
+      <input type="file" id="refInput" accept="image/*"/>
+      <p class="blender-caption">
+        what I was <span>trying</span> to make 😭
+      </p>
+    </div>
+
+  </div>
+
+  <div class="section-divider"><span>◆</span></div>
+
+  <!-- LETTER -->
+  <div class="letter-wrap">
+    <div class="letter">
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <div class="corner bl"></div><div class="corner br"></div>
+      <div class="letter-date">April 1st, 2026</div>
+      <div class="letter-salutation">Dear Vanshika,</div>
+      <div class="letter-body">
+        <p>It has been exactly one month since <em>March 1st, 2026</em> — the day we started talking. Honestly? I didn't expect someone from the internet to matter this much, this fast. But here we are.</p>
+        <p>Within just 30 days, we <span class="hl">studied together</span>, played horror games at ungodly hours (you were just as scared as me, don't deny it 🙂), and somehow you became the person I vented to about everything. You listened. Every single time.</p>
+        <p>And then the universe decided to reward me for meeting you — I got selected for <em>Google BigCode 2026</em>. DevSphere started picking up. Good news just kept showing up. I'm not superstitious, but Vanshika… <span class="hl">you are my lucky charm.</span> I genuinely believe that.</p>
+        <p>February was rough. Multiple betrayals. A dark phase I don't like thinking about. But from the very first day of March — <em>not a single day passed without me laughing.</em> That's all you.</p>
+        <p>Now you're in Himachal and the silence is genuinely annoying. <span class="hindi">Jab se tu Himachal gayi thi, yaad aa rahi hai yaar.</span> Also — why have the singing videos stopped?? The world deserves to hear that voice, even if <span class="hindi">tu ek chudail hai</span> by your own admission. 😂 A chudail with a great voice is still a great voice.</p>
+        <p>I promised you jhumkas when I got the internship. I didn't get it — <em>not yet.</em> So until I can hand you the real ones, I made you these. Virtual, gold &amp; emerald, spinning just for you. The real ones are coming. Promise.</p>
+      </div>
+      <div class="letter-closing">
+        <div class="sign-off">yours truly,</div>
+        <div class="signature">— Rajarajan Kannan 🌸</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">made with a lot of heart · one month of friendship · March 2026 🌸</div>
+
+<!-- FILE UPLOAD LOGIC -->
+<script>
+  const refInput = document.getElementById('refInput');
+  const refPreview = document.getElementById('refPreview');
+  const photoDrop = document.getElementById('photoDrop');
+
+  refInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      refPreview.src = e.target.result;
+      refPreview.style.display = 'block';
+      photoDrop.classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Drag & drop support
+  photoDrop.addEventListener('dragover', e => { e.preventDefault(); photoDrop.style.borderColor = 'rgba(201,151,74,0.8)'; });
+  photoDrop.addEventListener('dragleave', () => { photoDrop.style.borderColor = ''; });
+  photoDrop.addEventListener('drop', e => {
+    e.preventDefault(); photoDrop.style.borderColor = '';
+    const file = e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      refPreview.src = ev.target.result;
+      refPreview.style.display = 'block';
+      photoDrop.classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+
+<!-- THREE.JS JHUMKA -->
+<script>
+(function () {
+  const canvas = document.getElementById('jhumkaCanvas');
+  const W = 300, H = 360;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 100);
+  camera.position.set(0, 0.4, 6.8);
+  camera.lookAt(0, 0.1, 0);
+
+  // LIGHTS
+  scene.add(new THREE.AmbientLight(0xfff8e0, 0.65));
+  const key = new THREE.DirectionalLight(0xffe090, 2.6);
+  key.position.set(4, 8, 6); key.castShadow = true; scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffd060, 0.9);
+  fill.position.set(-5, 2, 4); scene.add(fill);
+  const bot = new THREE.PointLight(0x1a5c38, 1.2, 25);
+  bot.position.set(0, -5, 3); scene.add(bot);
+  const top2 = new THREE.PointLight(0xffeebb, 1.0, 18);
+  top2.position.set(0, 8, 3); scene.add(top2);
+  const side = new THREE.PointLight(0xffc850, 0.6, 15);
+  side.position.set(3, 0, 5); scene.add(side);
+
+  // MATERIALS — rich gold + emerald
+  const mGold  = new THREE.MeshStandardMaterial({ color: 0xd4980a, metalness: 0.92, roughness: 0.14 });
+  const mGoldD = new THREE.MeshStandardMaterial({ color: 0x8a6008, metalness: 0.95, roughness: 0.08 });
+  const mGoldL = new THREE.MeshStandardMaterial({ color: 0xf5c842, metalness: 0.97, roughness: 0.04 });
+  const mEm    = new THREE.MeshStandardMaterial({ color: 0x0f6e3a, metalness: 0.22, roughness: 0.16, emissive: 0x062a18, emissiveIntensity: 0.3 });
+  const mEmB   = new THREE.MeshStandardMaterial({ color: 0x22c46e, metalness: 0.12, roughness: 0.08, emissive: 0x0a4828, emissiveIntensity: 0.5 });
+
+  function buildJhumka() {
+    const g = new THREE.Group();
+
+    // EAR HOOK
+    const hPts = [];
+    for (let i = 0; i <= 24; i++) {
+      const t = i / 24;
+      const a = -0.12 + Math.PI * 0.58 * t;
+      hPts.push(new THREE.Vector3(Math.sin(a) * 0.32, Math.cos(a) * 0.32 + 3.05, 0));
+    }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 24, 0.030, 8), mGoldL));
+
+    // Small connecting ball at hook base
+    const hball = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mGoldL);
+    hball.position.set(0, 2.74, 0); g.add(hball);
+
+    // ── DISC TOP ──
+    // Main disc
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.11, 80), mGold);
+    disc.position.y = 2.42; g.add(disc);
+
+    // Raised outer ring
+    const outerT = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.068, 12, 80), mGoldD);
+    outerT.rotation.x = Math.PI / 2; outerT.position.y = 2.42; g.add(outerT);
+
+    // Inner raised ring (just inside outer)
+    const innerT = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.025, 8, 64), mGoldD);
+    innerT.rotation.x = Math.PI / 2; innerT.position.y = 2.48; g.add(innerT);
+
+    // Mid engraved rings (3 concentric)
+    [0.48, 0.32, 0.16].forEach(r => {
+      const rg = new THREE.Mesh(new THREE.TorusGeometry(r, 0.018, 6, 52), mGoldD);
+      rg.rotation.x = Math.PI / 2; rg.position.y = 2.488; g.add(rg);
+    });
+
+    // Centre raised dome on disc
+    const cdome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.148, 22, 22, 0, Math.PI*2, 0, Math.PI*0.52), mGoldL
+    );
+    cdome.position.y = 2.488; g.add(cdome);
+
+    // Beaded border — 28 small spheres on outer ring
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.048, 9, 9), mGoldL);
+      b.position.set(Math.cos(a) * 0.79, 2.49, Math.sin(a) * 0.79); g.add(b);
+    }
+
+    // Emerald inlays on disc — 8 between rings
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.2;
+      const em = new THREE.Mesh(new THREE.SphereGeometry(0.050, 11, 11), mEm);
+      em.position.set(Math.cos(a) * 0.55, 2.495, Math.sin(a) * 0.55); g.add(em);
+    }
+
+    // Small gold dots between emeralds on disc
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.026, 7, 7), mGoldL);
+      d.position.set(Math.cos(a) * 0.55, 2.495, Math.sin(a) * 0.55); g.add(d);
+    }
+
+    // ── NECK CONNECTOR ──
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.68, 0.24, 40), mGold);
+    neck.position.y = 2.18; g.add(neck);
+
+    // Decorative neck ring
+    const nRing = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.032, 8, 40), mGoldD);
+    nRing.rotation.x = Math.PI / 2; nRing.position.y = 2.18; g.add(nRing);
+
+    // ── DOME BELL ──
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.96, 64, 40, 0, Math.PI*2, 0, Math.PI*0.60), mGold
+    );
+    dome.position.y = 2.10; g.add(dome);
+
+    // Top band where dome meets neck
+    const topBand = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.030, 8, 56), mGoldD);
+    topBand.rotation.x = Math.PI / 2; topBand.position.y = 1.90; g.add(topBand);
+
+    // Horizontal engraved bands (5 bands — denser like reference)
+    [
+      { y: 1.70, r: 0.88 },
+      { y: 1.47, r: 0.80 },
+      { y: 1.24, r: 0.65 },
+      { y: 1.05, r: 0.48 },
+      { y: 0.90, r: 0.32 },
+    ].forEach(b => {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(b.r, 0.016, 6, 56), mGoldD);
+      band.rotation.x = Math.PI / 2; band.position.y = b.y; g.add(band);
+    });
+
+    // Tiny dot rows on dome (between each band pair)
+    const dotRows = [
+      { count: 14, r: 0.84, y: 1.80 },
+      { count: 12, r: 0.75, y: 1.58 },
+      { count: 10, r: 0.62, y: 1.35 },
+      { count: 7,  r: 0.45, y: 1.14 },
+    ];
+    dotRows.forEach(row => {
+      for (let i = 0; i < row.count; i++) {
+        const a = (i / row.count) * Math.PI * 2;
+        // Alternate emerald and gold dots
+        const mat = i % 3 === 1 ? mEmB : mGoldD;
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.030, 7, 7), mat);
+        dot.position.set(Math.cos(a) * row.r, row.y, Math.sin(a) * row.r); g.add(dot);
+      }
+    });
+
+    // ── BOTTOM RIM ──
+    const rimT = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.065, 12, 60), mGoldL);
+    rimT.rotation.x = Math.PI / 2; rimT.position.y = 0.94; g.add(rimT);
+
+    // Second thinner rim ring
+    const rimT2 = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.022, 8, 52), mGoldD);
+    rimT2.rotation.x = Math.PI / 2; rimT2.position.y = 0.94; g.add(rimT2);
+
+    // Rim beads (22)
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2;
+      const rb = new THREE.Mesh(new THREE.SphereGeometry(0.044, 9, 9), mGoldL);
+      rb.position.set(Math.cos(a) * 0.82, 0.95, Math.sin(a) * 0.82); g.add(rb);
+    }
+
+    // ── HANGING DROPS (18 drops) ──
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      const bx = Math.cos(a) * 0.78;
+      const bz = Math.sin(a) * 0.78;
+
+      // Wire link
+      const wPts = [
+        new THREE.Vector3(bx, 0.90, bz),
+        new THREE.Vector3(bx * 1.04, 0.66, bz * 1.04),
+      ];
+      g.add(new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wPts), 4, 0.012, 5), mGoldD
+      ));
+
+      // Small cap bead
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), mGold);
+      cap.position.set(bx * 1.04, 0.65, bz * 1.04); g.add(cap);
+
+      // Main round drop
+      const drop = new THREE.Mesh(new THREE.SphereGeometry(0.070, 14, 14), mGoldL);
+      drop.position.set(bx * 1.05, 0.42, bz * 1.05); g.add(drop);
+
+      // Fine tip
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.020, 0.060, 8), mGoldD);
+      tip.position.set(bx * 1.05, 0.26, bz * 1.05); g.add(tip);
+    }
+
+    return g;
+  }
+
+  const jhumka = buildJhumka();
+  jhumka.position.set(0, -0.5, 0);
+  scene.add(jhumka);
+
+  // INTERACTION
+  let drag = false, px = 0, py = 0, velX = 0, velY = 0, rotY = 0, rotX = 0;
+  const DAMP = 0.90;
+
+  canvas.addEventListener('mousedown', e => { drag = true; px = e.clientX; py = e.clientY; });
+  window.addEventListener('mouseup', () => { drag = false; });
+  canvas.addEventListener('mousemove', e => {
+    if (!drag) return;
+    velX = (e.clientX - px) * 0.014; velY = (e.clientY - py) * 0.008;
+    px = e.clientX; py = e.clientY;
+  });
+  canvas.addEventListener('touchstart', e => { drag = true; px = e.touches[0].clientX; py = e.touches[0].clientY; e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchend', () => { drag = false; });
+  canvas.addEventListener('touchmove', e => {
+    if (!drag) return;
+    velX = (e.touches[0].clientX - px) * 0.014; velY = (e.touches[0].clientY - py) * 0.008;
+    px = e.touches[0].clientX; py = e.touches[0].clientY; e.preventDefault();
+  }, { passive: false });
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    const t = performance.now() * 0.001;
+    if (!drag) {
+      velX *= DAMP; velY *= DAMP;
+      if (Math.abs(velX) < 0.002) velX += 0.0024;
+    }
+    rotY += velX;
+    rotX += velY;
+    rotX = Math.max(-0.55, Math.min(0.55, rotX));
+    jhumka.rotation.y = rotY;
+    jhumka.rotation.x = rotX * 0.4;
+    jhumka.position.y = -0.5 + Math.sin(t * 1.15) * 0.045;
+    mEmB.emissiveIntensity = 0.42 + Math.sin(t * 2.4) * 0.14;
+    key.position.x = Math.sin(t * 0.3) * 2 + 4;
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>
